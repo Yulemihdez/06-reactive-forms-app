@@ -2,7 +2,7 @@ import { Component, effect, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 import { CountryService } from '../../services/country.service';
-import { Country as country } from '../../interfaces/country.interfaces';
+import { Continent, Country } from '../../interfaces/country.interfaces';
 import { filter, switchMap, tap } from 'rxjs';
 
 @Component({
@@ -14,10 +14,10 @@ export class CountryPage {
   fb = inject(FormBuilder);
   countryService = inject(CountryService);
 
-  continents = this.countryService.continents;
+  continents = signal(this.countryService.continents);
 
-  contriesByContinent = signal<country[]>([])
-  borders = signal<country[]>([])
+  contriesByContinent = signal<Country[]>([])
+  borders = signal<Country[]>([])
 
 
   myForm = this.fb.group({
@@ -38,9 +38,10 @@ export class CountryPage {
 
 
   onContinentChanged() {
+    console.log('funciona el OncontinentChanged');
     return this.myForm.get('continent')!
       .valueChanges.pipe(
-        tap(() => this.myForm.get('continent')!.setValue('')),
+        tap(() => this.myForm.get('country')!.setValue('')),
         tap(() => this.myForm.get('borders')!.setValue('')),
         tap(() => {
           this.borders.set([]);
@@ -48,8 +49,9 @@ export class CountryPage {
         }),
         switchMap((continent) => this.countryService.getCountriesByContinent(continent ?? ''))
       )
-      .subscribe((countries) => {
-        this.contriesByContinent.set(countries);
+      .subscribe((continent) => {
+        // this.contriesByContinent.set(continents); //todo:desestructrar continent pra sacar country y actializarlo en html
+        console.log('subscribe del countinente', this.contriesByContinent());
       });
   }
 
@@ -59,14 +61,14 @@ export class CountryPage {
         tap(() => this.myForm.get('borders')!.setValue('')),
         filter((value) => value!.length > 0),
         switchMap(alphaCode => this.countryService.getCountryByAlphaCode(alphaCode ?? '')
-        ,)
-       switchMap((country) => this.countryService.getCountryNamesByCodeArray(country.borders)
-        )
+          ,)
+        //  switchMap((country) => this.countryService.getCountryNamesByCodeArray(country.borders)
+        //     )
 
       )
       .subscribe((borders) => {
         console.log({ borders });
-        this.borders.set(borders);
+        // this.borders.set(borders);
       });
   }
 

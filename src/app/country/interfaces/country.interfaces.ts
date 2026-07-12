@@ -1,47 +1,16 @@
+export interface Continent {
+  data: data
+}
+
+export interface data {
+  objects: Country
+}
+
 export interface Country {
-  data: Data;
+  name: name,
+  borders: []
 }
 
-export interface Data {
-  objects: Object[];
-  meta:    Meta;
-}
-
-export interface Meta {
-  total:      number;
-  count:      number;
-  limit:      number;
-  offset:     number;
-  more:       boolean;
-  request_id: string;
-  duration:   number;
-}
-
-export interface Object {
-  names:   Names;
-  borders: string[];
-  _match:  Match[];
-  _meta:   MetaClass;
-}
-
-export interface Match {
-  path:  Path;
-  value: Value;
-}
-
-export enum Path {
-  Region = "region",
-}
-
-export enum Value {
-  Europe = "Europe",
-}
-
-export interface MetaClass {
-  lastUpdatedTimestamp: number;
-}
-
-export interface Names {
-  common:   string;
-  official: string;
+export interface name {
+  common: string
 }

@@ -9,7 +9,7 @@
       <select formControlName="continent" class="form-control">
         <option value="">-- Seleccione Continente --</option>
 
-        @for (continent of continents; track continent) {
+        @for (continent of continents(); track continent) {
         <option [value]="continent">
           {{ continent }}
         </option>}
@@ -26,13 +26,13 @@
       <label class="form-label">País:</label>
       <select formControlName="country" class="form-control">
         <option value="">-- Seleccione País --</option>
-        @for (country of contriesByContinent(); track country.data) {
-        <option [value]="country.name">
-          {{ country }}
+        <!-- @for (country of contriesByContinent(); track country.data.objects.name){
+        <option [value]="country.data.objects.name">
+          {{ country.data.objects.name }}
         </option>
 
 
-        }
+        } -->
 
 
       </select>
@@ -42,13 +42,13 @@
 
   <!-- Countries -->
 
-  <div class="row mb-3">
+  <!-- <div class="row mb-3">
     <div class="col">
       <label class="form-label">Fronteras:</label>
       <select formControlName="borders" class="form-control">
         <option value="">-- Seleccione la frontera --</option>
 
-@for (country of borders(); track country.cca3) {
+@for (country of borders(); track country) {
 
  <option [value]="country.cca3">
           {{ country.name }}
@@ -57,7 +57,7 @@
 
       </select>
     </div>
-  </div>
+  </div> -->
 
 </form>
 
