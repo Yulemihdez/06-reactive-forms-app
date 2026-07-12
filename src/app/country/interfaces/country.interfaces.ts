@@ -3,7 +3,7 @@ export interface Continent {
 }
 
 export interface data {
-  objects: Country
+  objects: Country[]
 }
 
 export interface Country {

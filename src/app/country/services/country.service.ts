@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
-import { Continent } from '../interfaces/country.interfaces';
+import { Continent, Country } from '../interfaces/country.interfaces';
 
 @Injectable({
   providedIn: 'root',
@@ -18,9 +18,8 @@ export class CountryService {
   } //esto me sirve como para crear una copia y si se modifica, no afecta el original
 
 
-  getCountriesByContinent(continent: string): Observable<Continent[]> {
+  getCountriesByContinent(continent: string): Observable<Country[]> {
     console.log('getCountriesByContinent:', continent);
-
 
     if (!continent) return of([]);
     const headers = new HttpHeaders({
@@ -29,7 +28,7 @@ export class CountryService {
     });
 
     const url = `${this.baseUrl}?region=${continent}&response_fields=names.common,names.official,borders`;
-    const response = this.http.get<Continent[]>(url, { headers });
+    const response = this.http.get<Country[]>(url, { headers });
     console.log('respuesta de country:', response);
 
     return response;

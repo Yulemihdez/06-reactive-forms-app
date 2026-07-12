@@ -26,13 +26,11 @@
       <label class="form-label">País:</label>
       <select formControlName="country" class="form-control">
         <option value="">-- Seleccione País --</option>
-        <!-- @for (country of contriesByContinent(); track country.data.objects.name){
-        <option [value]="country.data.objects.name">
-          {{ country.data.objects.name }}
+        @for (country of countries(); track country.name){
+        <option [value]="country.name">
+          {{ country.name.common }}
         </option>
-
-
-        } -->
+        }
 
 
       </select>

@@ -15,8 +15,7 @@ export class CountryPage {
   countryService = inject(CountryService);
 
   continents = signal(this.countryService.continents);
-
-  contriesByContinent = signal<Country[]>([])
+  countries = signal<Country[]>([])
   borders = signal<Country[]>([])
 
 
@@ -38,20 +37,19 @@ export class CountryPage {
 
 
   onContinentChanged() {
-    console.log('funciona el OncontinentChanged');
     return this.myForm.get('continent')!
       .valueChanges.pipe(
         tap(() => this.myForm.get('country')!.setValue('')),
         tap(() => this.myForm.get('borders')!.setValue('')),
         tap(() => {
           this.borders.set([]);
-          this.contriesByContinent.set([]);
+          this.countries.set([]);
         }),
         switchMap((continent) => this.countryService.getCountriesByContinent(continent ?? ''))
       )
-      .subscribe((continent) => {
-        // this.contriesByContinent.set(continents); //todo:desestructrar continent pra sacar country y actializarlo en html
-        console.log('subscribe del countinente', this.contriesByContinent());
+      .subscribe((countries) => {
+        console.log('lo que llega del subscribe', countries);
+        this.countries.set(countries);
       });
   }
 
@@ -62,8 +60,8 @@ export class CountryPage {
         filter((value) => value!.length > 0),
         switchMap(alphaCode => this.countryService.getCountryByAlphaCode(alphaCode ?? '')
           ,)
-        //  switchMap((country) => this.countryService.getCountryNamesByCodeArray(country.borders)
-        //     )
+        // switchMap((country) => this.countryService.getCountryNamesByCodeArray(country.borders)
+        // )
 
       )
       .subscribe((borders) => {
